@@ -1,0 +1,85 @@
+body { 
+    margin: 0; padding: 0; 
+    background-color: #050508; 
+    /* ලස්සන Background Gradient එකක් */
+    background-image: radial-gradient(circle at 50% 50%, #0a1510 0%, #020202 100%);
+    color: #00ffcc; font-family: 'Share Tech Mono', monospace; 
+    display: flex; justify-content: center; align-items: center; 
+    height: 100vh; overflow: hidden; 
+}
+
+.scanlines { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.2)); background-size: 100% 4px; z-index: 999; pointer-events: none; opacity: 0.6; }
+
+#dashboard { display: flex; justify-content: center; align-items: center; width: 100%; max-width: 1350px; gap: 35px; padding: 20px; box-sizing: border-box; }
+
+/* Glassmorphism Panel Design */
+.side-panel { 
+    flex: 1; height: 90vh; 
+    background: rgba(5, 20, 15, 0.35); 
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 255, 204, 0.2); 
+    border-radius: 16px; padding: 25px; box-sizing: border-box; 
+    display: flex; flex-direction: column; 
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(0, 255, 204, 0.05); 
+}
+
+.side-panel h3 { text-align: center; border-bottom: 1px solid rgba(0, 255, 204, 0.2); padding-bottom: 15px; margin-top: 0; letter-spacing: 3px; text-transform: uppercase; text-shadow: 0 0 10px rgba(0,255,204,0.5);}
+
+.network-node { background: rgba(0,0,0,0.6); border: 1px solid #005533; padding: 20px; text-align: center; border-radius: 8px; font-weight: bold; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+.path { width: 4px; height: 60px; background: rgba(0, 85, 51, 0.5); margin: 5px auto; transition: all 0.3s ease; border-radius: 2px;}
+.diagram-info { margin-top: auto; font-size: 13px; color: #888; text-align: center; line-height: 1.5; }
+
+.node-safe { border-color: #00ffcc !important; box-shadow: 0 0 20px rgba(0,255,204,0.4), inset 0 0 10px rgba(0,255,204,0.2); color: #fff; transform: scale(1.05);}
+.path-safe { background: #00ffcc !important; box-shadow: 0 0 15px #00ffcc; }
+.node-alert { border-color: #ff3366 !important; box-shadow: 0 0 20px rgba(255,51,102,0.4), inset 0 0 10px rgba(255,51,102,0.2); color: #fff; transform: scale(1.05);}
+.path-alert { background: #ff3366 !important; box-shadow: 0 0 15px #ff3366; }
+
+/* Terminal Styles */
+#terminal { position: relative; background: rgba(0,0,0,0.7); border: 1px solid rgba(0, 255, 204, 0.2); flex-grow: 1; padding: 15px; overflow: hidden; margin-bottom: 15px; display: flex; flex-direction: column; justify-content: flex-end; border-radius: 8px; box-shadow: inset 0 0 20px rgba(0,0,0,0.8);}
+#sniffer-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; font-size: 11px; color: rgba(0, 255, 204, 0.1); pointer-events: none; z-index: 0; white-space: pre-wrap; word-break: break-all; overflow: hidden; line-height: 1.2; }
+#log-list { position: relative; z-index: 1; list-style: none; margin: 0; padding: 0; font-size: 14px; line-height: 1.6; }
+.log-safe { color: #00ffcc; text-shadow: 0 0 8px rgba(0,255,204,0.6);}
+.log-alert { color: #ff3366; text-shadow: 0 0 8px rgba(255,51,102,0.6);}
+.log-system { color: #facc15; font-weight: bold; text-shadow: 0 0 8px rgba(250,204,21,0.6);}
+.log-laser { color: #00ccff; font-weight: bold; text-shadow: 0 0 10px #00ccff;}
+.log-emp { color: #fff; font-weight: bold; text-shadow: 0 0 10px #00ccff, 0 0 20px #fff;}
+.log-zeroday { color: #cc00ff; font-weight: bold; text-shadow: 0 0 10px #cc00ff;}
+
+/* Premium Inputs & Buttons */
+input[type="text"] { background: rgba(0,0,0,0.5); border: 1px solid rgba(0, 255, 204, 0.3); color: #00ffcc; padding: 12px; width: 100%; box-sizing: border-box; margin-bottom: 15px; border-radius: 6px; transition: 0.3s; text-align: center; font-size: 16px; font-weight: bold; letter-spacing: 1px;}
+input[type="text"]:focus { outline: none; border-color: #00ffcc; box-shadow: 0 0 15px rgba(0,255,204,0.4), inset 0 0 5px rgba(0,255,204,0.2); background: rgba(0, 255, 204, 0.05);}
+
+button { background: rgba(0, 255, 204, 0.05); border: 1px solid #00ffcc; color: #00ffcc; padding: 12px 25px; font-size: 16px; font-family: inherit; font-weight: bold; cursor: pointer; transition: all 0.3s; border-radius: 6px; text-transform: uppercase; letter-spacing: 2px; box-shadow: 0 0 10px rgba(0,255,204,0.1), inset 0 0 5px rgba(0,255,204,0.1);}
+button:hover { background-color: #00ffcc; color: #000; box-shadow: 0 0 20px rgba(0,255,204,0.6), 0 0 40px rgba(0,255,204,0.2); transform: translateY(-2px); }
+
+/* Game Canvas Area */
+#game-wrapper { position: relative; width: 100%; max-width: 520px; height: 90vh; display: flex; justify-content: center; align-items: center; }
+#ui-layer { position: absolute; top: 20px; width: 100%; display: flex; justify-content: space-between; padding: 0 30px; box-sizing: border-box; z-index: 10; pointer-events: none;}
+#score-board, #health-board { font-size: 18px; font-weight: bold; background: rgba(0,0,0,0.7); backdrop-filter: blur(5px); padding: 8px 20px; border-radius: 8px; border: 1px solid rgba(0, 255, 204, 0.2); box-shadow: 0 5px 15px rgba(0,0,0,0.5);}
+#score-board { text-shadow: 0 0 10px rgba(0,255,204,0.8); }
+#health-board { color: #ff3366; text-shadow: 0 0 10px rgba(255,51,102,0.8); border-color: rgba(255,51,102,0.2); }
+
+canvas { background-color: #030504; border: 1px solid rgba(0, 255, 204, 0.3); border-radius: 12px; box-shadow: 0 0 30px rgba(0, 255, 204, 0.1), inset 0 0 50px rgba(0, 0, 0, 0.9); max-width: 100%; max-height: 100%; object-fit: contain; touch-action: none; }
+.shake { animation: shakeAnim 0.3s cubic-bezier(.36,.07,.19,.97) both; border-color: #ff3366; box-shadow: 0 0 40px rgba(255,51,102,0.4); }
+@keyframes shakeAnim { 0%, 100% { transform: translate3d(0, 0, 0); } 10%, 90% { transform: translate3d(-10px, 0, 0); } 20%, 80% { transform: translate3d(10px, 0, 0); } 30%, 50%, 70% { transform: translate3d(-15px, 0, 0); } 40%, 60% { transform: translate3d(15px, 0, 0); } }
+
+/* Overlays (Start & Game Over) */
+#start-screen, #game-over { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(5, 10, 8, 0.85); backdrop-filter: blur(8px); display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 30; text-align: center; border-radius: 12px; border: 1px solid rgba(0,255,204,0.1);}
+.glitch-text { font-size: 55px; text-shadow: 2px 2px 0px rgba(255,51,102,0.8), -2px -2px 0px rgba(0,204,255,0.8), 0 0 20px rgba(0,255,204,0.6); margin-bottom: 10px; letter-spacing: 4px; }
+
+.game-over-container { display: flex; justify-content: space-between; width: 90%; gap: 15px; margin-top: 10px;}
+.report-box, .leaderboard-box { background: rgba(0,0,0,0.6); border: 1px solid rgba(0, 255, 204, 0.2); padding: 20px; border-radius: 12px; box-shadow: 0 10px 20px rgba(0,0,0,0.5); }
+.report-box hr { border: none; border-top: 1px dashed rgba(0, 255, 204, 0.3); margin: 15px 0; }
+
+#leaderboard-list { list-style: none; padding: 0; margin: 0; font-size: 15px; text-align: left; }
+#leaderboard-list li { display: flex; justify-content: space-between; margin-bottom: 8px; padding: 8px 10px; border-bottom: 1px solid rgba(0, 255, 204, 0.1); border-radius: 4px; background: rgba(255,255,255,0.02);}
+#leaderboard-list li:nth-child(1) { color: #FFD700; font-weight: bold; text-shadow: 0 0 8px rgba(255, 215, 0, 0.6); border-left: 3px solid #FFD700;} 
+#leaderboard-list li:nth-child(2) { color: #C0C0C0; font-weight: bold; text-shadow: 0 0 8px rgba(192, 192, 192, 0.6); border-left: 3px solid #C0C0C0;} 
+#leaderboard-list li:nth-child(3) { color: #CD7F32; font-weight: bold; text-shadow: 0 0 8px rgba(205, 127, 50, 0.6); border-left: 3px solid #CD7F32;} 
+
+#combo-alert, #laser-alert, #emp-alert { position: absolute; top: 30%; left: 50%; transform: translate(-50%, -50%); font-weight: bold; z-index: 25; text-align: center; animation: floatUp 1s ease-out forwards; pointer-events: none;}
+#combo-alert { font-size: 35px; color: #00ffcc; text-shadow: 0 0 20px #00ffcc, 0 0 40px rgba(0,255,204,0.5); }
+#laser-alert { font-size: 26px; color: #facc15; text-shadow: 0 0 20px #facc15; top: 40%;}
+#emp-alert { color: #fff; text-shadow: 0 0 20px #00ccff, 0 0 40px #fff; font-size: 35px;}
+
+@media (max-width: 1024px) { .side-panel { display: none; } .game-over-container { flex-direction: column; align-items: center;} .report-box, .leaderboard-box { width: 90% !important; margin-bottom: 10px;} }

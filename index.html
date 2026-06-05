@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Defender | Ultimate IDS Simulator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="scanlines"></div>
+
+    <div id="dashboard">
+        <div id="left-panel" class="side-panel">
+            <h3>NETWORK TOPOLOGY</h3>
+            <div class="network-node" id="node-internet">🌐 EXTERNAL NET</div>
+            <div class="path" id="path-1"></div>
+            <div class="network-node" id="node-firewall">🛡️ IDS FIREWALL</div>
+            <div class="path" id="path-2"></div>
+            <div class="network-node" id="node-server">💾 MAIN SERVER</div>
+            <div class="diagram-info">Real-time traffic routing visualization.</div>
+        </div>
+
+        <div id="game-wrapper">
+            <div id="ui-layer">
+                <div id="score-board">SCORE: <span id="total-score">0</span></div>
+                <div id="health-board">ENTROPY: <span id="entropy">0%</span></div>
+            </div>
+
+            <div id="combo-alert" style="display: none;">COMBO x<span id="combo-count">3</span>!</div>
+            <div id="laser-alert" style="display: none;">DPI LASER ACTIVATED</div>
+            <div id="emp-alert" style="display: none;">⚠️ EMP DETONATED ⚠️<br><span style="font-size: 16px;">ALL THREATS PURGED</span></div>
+
+            <div id="start-screen" style="display: flex;">
+                <h1 class="glitch-text">DATA DEFENDER</h1>
+                <p>Enter Agent ID to continue</p>
+                <input type="text" id="player-name-input" placeholder="Enter Your Name..." autocomplete="off" maxlength="12">
+                <button id="start-btn">INITIALIZE SYSTEM</button>
+            </div>
+
+            <div id="game-over" style="display: none;">
+                <h1 class="glitch-text" style="color: #ff3366; text-shadow: 0 0 20px #ff3366; font-size: 40px;">SYSTEM BREACHED</h1>
+                
+                <div class="game-over-container">
+                    <div class="report-box" style="width: 45%;">
+                        <p style="color:#00ffcc; font-size: 18px;">YOUR SCORE: <b id="final-score" style="font-size: 24px;">0</b></p>
+                        <hr>
+                        <p style="color:#ff3366"><b>Threat Intel:</b> <span id="threat-cause">Unknown</span></p>
+                        <p id="threat-advice" style="font-size: 12px; color: #aaa;">Analyzing signature...</p>
+                        <hr>
+                        <p style="color:#00ccff; font-size: 14px;">Accuracy: <span id="final-accuracy">0%</span></p>
+                    </div>
+
+                    <div class="leaderboard-box" style="width: 45%;">
+                        <h3 style="margin-top: 0; color: #facc15; text-shadow: 0 0 10px #facc15;">🏆 TOP DEFENDERS</h3>
+                        <ul id="leaderboard-list">
+                            <li>Connecting to Global DB...</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <button id="reboot-btn" style="margin-top: 15px;">REBOOT SYSTEM</button>
+            </div>
+
+            <canvas id="gameCanvas"></canvas> 
+        </div>
+
+        <div id="right-panel" class="side-panel">
+            <h3>SYSTEM TERMINAL</h3>
+            <div id="terminal">
+                <div id="sniffer-bg"></div> <ul id="log-list">
+                    <li class="log-system">Kernel Initialized...</li>
+                    <li class="log-system">Awaiting Authentication...</li>
+                </ul>
+            </div>
+            <input type="text" id="ctf-input" placeholder="Enter Decrypted Flag..." autocomplete="off">
+            <h3 style="margin-top: 25px;">URL SCANNER</h3>
+            <input type="text" id="phish-input" placeholder="Paste suspicious link..." autocomplete="off">
+            <button id="phish-btn">ANALYZE</button>
+            <p id="phish-result"></p>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
